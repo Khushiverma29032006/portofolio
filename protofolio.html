@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khushi Verma | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background: linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+            color:white;
+            transition:0.4s;
+        }
+
+        body.light{
+            background: linear-gradient(120deg,#e0eafc,#cfdef3);
+            color:#222;
+        }
+
+        header{
+            height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:20px;
+            position:relative;
+        }
+
+        .toggle{
+            position:absolute;
+            top:25px;
+            right:25px;
+            padding:10px 18px;
+            border:none;
+            border-radius:20px;
+            cursor:pointer;
+        }
+
+        header h1{ font-size:3rem; margin-bottom:10px; }
+        header p{ font-size:1.2rem; opacity:0.9; }
+
+        .btn{
+            margin-top:15px;
+            padding:12px 28px;
+            border-radius:30px;
+            border:none;
+            cursor:pointer;
+            background:white;
+            color:#203a43;
+            font-weight:600;
+        }
+
+        section{ padding:80px 10%; }
+        h2{ text-align:center; margin-bottom:40px; font-size:2.2rem; }
+
+        .skills,.projects{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.08);
+            padding:25px;
+            border-radius:18px;
+            backdrop-filter: blur(10px);
+            transition:0.4s;
+        }
+
+        body.light .card{ background:rgba(0,0,0,0.05); }
+        .card:hover{ transform:translateY(-8px); }
+
+        .filters{ text-align:center; margin-bottom:30px; }
+        .filters button{ margin:5px; padding:10px 18px; border:none; border-radius:20px; cursor:pointer; }
+
+        /* Timeline */
+        .timeline{ position:relative; max-width:900px; margin:auto; }
+        .timeline::after{
+            content:'';
+            position:absolute;
+            width:4px;
+            background:white;
+            top:0; bottom:0; left:50%;
+        }
+        body.light .timeline::after{ background:#222; }
+
+        .timeline-item{ padding:20px 40px; position:relative; width:50%; }
+        .timeline-item.left{ left:0; }
+        .timeline-item.right{ left:50%; }
+
+        .timeline-item::after{
+            content:'';
+            position:absolute;
+            width:20px; height:20px;
+            right:-10px; background:white; top:25px; border-radius:50%;
+        }
+        .timeline-item.right::after{ left:-10px; }
+
+        /* Resume Popup */
+        .modal{
+            display:none;
+            position:fixed;
+            z-index:1000;
+            left:0; top:0;
+            width:100%; height:100%;
+            background:rgba(0,0,0,0.8);
+            justify-content:center;
+            align-items:center;
+        }
+
+        .modal-content{
+            width:80%;
+            height:85%;
+            background:white;
+            border-radius:12px;
+            overflow:hidden;
+            position:relative;
+        }
+
+        .modal iframe{
+            width:100%;
+            height:100%;
+            border:none;
+        }
+
+        .close{
+            position:absolute;
+            top:10px;
+            right:15px;
+            font-size:28px;
+            cursor:pointer;
+            color:black;
+        }
+
+        footer{ text-align:center; padding:20px; background:rgba(0,0,0,0.3); }
+
+        @media(max-width:768px){
+            .timeline::after{ left:20px; }
+            .timeline-item{ width:100%; padding-left:60px; }
+            .timeline-item.right{ left:0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <button class="toggle" onclick="toggleMode()">Toggle Mode</button>
+    <h1>Hi, I'm Khushi Verma</h1>
+    <p>Pursuing Bachelor of Technology in Computer Science and Engineering| Vellore Institute of Technology,Vellore </p>
+
+    <button class="btn" onclick="openResume()">Preview Resume</button>
+
+    <a href="khushi resume final.pdf" download>
+        <button class="btn">Download Resume</button>
+    </a>
+</header>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+        <div class="card">HTML5</div>
+        <div class="card">CSS3</div>
+        <div class="card">JavaScript(Basic)</div>
+        <div class="card">Problem Solving</div>
+    </div>
+</section>
+<section id="programming Skills">
+    <h2>Programming Skills</h2>
+    <div class="programming skills">
+        <div class="card">Python</div>
+        <div class="card">C</div>
+        <div class="card">C++</div>
+        <div class="card">Data Structure and Algorithm</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+
+    <div class="filters">
+        <button onclick="filterProjects('all')">All</button>
+        <button onclick="filterProjects('web')">Web</button>
+        <button onclick="filterProjects('academic')">Academic</button>
+    </div>
+
+    <div class="projects">
+        <div class="card project" data-type="web">
+            <h3>Personal Portfolio</h3>
+            <p>HTML CSS Portfolio Website</p>
+        </div>
+
+        <div class="card project" data-type="academic">
+            <h3>Study Project</h3>
+            <p>Student to do list </p>
+        </div>
+		<div class="card project" data-type="academic">
+            <h3>Game Project</h3>
+            <p> Gesture-Based Gaming</p>
+        </div>
+		<div class="card project" data-type="academic">
+            <h3>applicant Project</h3>
+            <p> Applicant Selection Simulation </p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Achievements Timeline</h2>
+
+    <div class="timeline">
+        <div class="timeline-item left">
+            <div class="card">
+                <h3>2024</h3>
+                <p>Started B.Tech CSE at VIT Vellore</p>
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="card">
+                <h3>2025</h3>
+                <p>Built Multiple Academic Projects</p>
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="card">
+                <h3>2026</h3>
+                <p>Applying for Internship Opportunities</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Resume Modal -->
+<div id="resumeModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeResume()">&times;</span>
+        <iframe src="resume.pdf"></iframe>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Khushi Verma</p>
+</footer>
+
+<script>
+    function toggleMode(){
+        document.body.classList.toggle('light');
+    }
+
+    function filterProjects(type){
+        let projects=document.querySelectorAll('.project');
+        projects.forEach(p=>{
+            if(type==='all' || p.dataset.type===type){
+                p.style.display='block';
+            } else {
+                p.style.display='none';
+            }
+        })
+    }
+
+    function openResume(){
+        document.getElementById('resumeModal').style.display='flex';
+    }
+
+    function closeResume(){
+        document.getElementById('resumeModal').style.display='none';
+    }
+
+    window.onclick=function(event){
+        let modal=document.getElementById('resumeModal');
+        if(event.target===modal){
+            modal.style.display='none';
+        }
+    }
+</script>
+
+</body>
+</html>
